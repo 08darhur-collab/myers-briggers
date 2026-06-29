@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Spectrum Engine | Cognitive Architecture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="grain-overlay"></div>
+    <div class="ambient-glow" id="ambient-glow"></div>
+
+    <div class="app-container">
+
+        <!-- ══════════════ LANDING ══════════════ -->
+        <div id="page-landing" class="page active">
+            <div class="landing-sigil">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="0.6" opacity="0.25"/>
+                    <circle cx="50" cy="50" r="34" stroke="currentColor" stroke-width="0.8" opacity="0.4"/>
+                    <circle cx="50" cy="50" r="22" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+                    <circle cx="50" cy="50" r="10" stroke="currentColor" stroke-width="1.2" opacity="0.9"/>
+                    <line x1="4" y1="50" x2="96" y2="50" stroke="currentColor" stroke-width="0.5" opacity="0.3"/>
+                    <line x1="50" y1="4" x2="50" y2="96" stroke="currentColor" stroke-width="0.5" opacity="0.3"/>
+                    <line x1="17.6" y1="17.6" x2="82.4" y2="82.4" stroke="currentColor" stroke-width="0.4" opacity="0.2"/>
+                    <line x1="82.4" y1="17.6" x2="17.6" y2="82.4" stroke="currentColor" stroke-width="0.4" opacity="0.2"/>
+                    <circle cx="50" cy="50" r="3.5" fill="currentColor" opacity="0.9"/>
+                    <circle cx="50" cy="50" r="1.5" fill="currentColor"/>
+                </svg>
+            </div>
+
+            <p class="landing-overline">· The Spectrum Engine ·</p>
+            <h1 class="landing-title">Myers-Briggs<br>Test</h1>
+            <p class="landing-subtitle">High-Fidelity Psychological Mapping</p>
+
+            <div class="landing-info-card">
+                <div class="info-row">
+                    <span class="info-key">Protocol</span>
+                    <p class="info-val">Human cognition is not binary. This engine calculates the precise <em>weight</em> of your tendencies across five psychological dimensions — producing a calibrated spectrum, not a simple category sort.</p>
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Method</span>
+                    <p class="info-val">Button <strong>size</strong> encodes certainty. A large button signals absolute conviction. A small button signals a mild lean. Answer as you truly are — not as you aspire to be.</p>
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Scale</span>
+                    <p class="info-val"><strong>67 parameters</strong> across <strong>5 thematic sections</strong>. Each section can be navigated independently. Estimated time: 12–18 minutes.</p>
+                </div>
+            </div>
+
+            <div class="landing-actions">
+                <button id="btn-start" class="btn btn-primary">
+                    <span>Begin Assessment</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+                <button id="btn-codex" class="btn btn-ghost">Explore the Archetype Codex</button>
+            </div>
+
+            <div class="axis-legend">
+                <div class="axis-tag" data-axis="EI"><span class="tag-dot"></span>E · I</div>
+                <div class="axis-tag" data-axis="SN"><span class="tag-dot"></span>S · N</div>
+                <div class="axis-tag" data-axis="TF"><span class="tag-dot"></span>T · F</div>
+                <div class="axis-tag" data-axis="JP"><span class="tag-dot"></span>J · P</div>
+                <div class="axis-tag" data-axis="AT"><span class="tag-dot"></span>A · T</div>
+            </div>
+        </div>
+
+        <!-- ══════════════ SECTION INTRO ══════════════ -->
+        <div id="page-section-intro" class="page">
+            <button class="back-btn" id="btn-back-intro">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+                Back
+            </button>
+
+            <div class="section-intro-body">
+                <div class="section-badge" id="intro-badge">Section 1 of 5</div>
+                <div class="section-intro-sigil" id="intro-sigil"></div>
+                <h2 class="section-intro-title" id="intro-title">Social Energy</h2>
+                <p class="section-intro-axis" id="intro-axis">Extraversion · Introversion</p>
+                <p class="section-intro-desc" id="intro-desc"></p>
+                <div class="section-intro-count">
+                    <span id="intro-count">14</span>
+                    <span class="count-label">statements</span>
+                </div>
+            </div>
+
+            <button id="btn-begin-section" class="btn btn-primary">
+                <span id="btn-begin-label">Begin Section</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+
+        <!-- ══════════════ QUESTION ══════════════ -->
+        <div id="page-question" class="page">
+            <div class="quiz-topbar">
+                <button class="back-btn no-margin" id="btn-back-question">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+                    Back
+                </button>
+                <div class="quiz-meta-right">
+                    <span class="quiz-section-label" id="q-section-label">Social Energy</span>
+                    <span class="quiz-progress-label" id="q-progress-label">1 / 14</span>
+                </div>
+            </div>
+
+            <div class="quiz-track-wrapper">
+                <div class="quiz-track-fill" id="q-track-fill"></div>
+            </div>
+
+            <div class="quiz-question-area">
+                <p class="quiz-q-number" id="q-number-display">01</p>
+                <blockquote class="quiz-q-text" id="q-text">Loading statement...</blockquote>
+            </div>
+
+            <div class="scale-zone">
+                <div class="scale-pole pole-left">
+                    <div class="pole-word" id="pole-agree-word">Agree</div>
+                </div>
+                <div class="scale-row" id="scale-row"></div>
+                <div class="scale-pole pole-right">
+                    <div class="pole-word" id="pole-disagree-word">Disagree</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════════════ SECTION COMPLETE ══════════════ -->
+        <div id="page-section-complete" class="page">
+            <div class="complete-body">
+                <div class="complete-check" id="complete-check-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <p class="complete-eyebrow">Section Complete</p>
+                <h2 class="complete-title" id="complete-title">Social Energy</h2>
+                <p class="complete-sub">Axis calibrated.</p>
+                <div class="complete-bar-area" id="complete-bar-area"></div>
+                <p class="complete-next-hint" id="complete-next-hint">Next: Perception</p>
+            </div>
+            <button class="btn btn-primary" id="btn-continue-section">
+                <span id="btn-continue-label">Continue</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+
+        <!-- ══════════════ RESULTS ══════════════ -->
+        <div id="page-results" class="page results-page">
+
+            <!-- Hero -->
+            <div class="results-hero" id="results-hero">
+                <div class="hero-radial" id="hero-radial"></div>
+                <div class="hero-sigil-bg" id="hero-sigil-bg"></div>
+                <p class="hero-archetype-name" id="res-archetype-name">The Architect</p>
+                <h1 class="hero-type-code" id="res-type-code">INTJ-A</h1>
+                <p class="hero-quote" id="res-quote">"Quote"</p>
+            </div>
+
+            <!-- Spectrum -->
+            <div class="r-card" id="spectrum-card">
+                <h3 class="r-card-title">Cognitive Spectrum</h3>
+                <div id="spectrum-rows"></div>
+            </div>
+
+            <!-- Core Identity -->
+            <div class="r-card">
+                <h3 class="r-card-title">Core Identity</h3>
+                <p class="r-body" id="res-bio"></p>
+            </div>
+
+            <!-- Strengths + Blind Spots -->
+            <div class="r-card-duo">
+                <div class="r-card">
+                    <h3 class="r-card-title clr-emerald">Tactical Strengths</h3>
+                    <ul class="r-list list-emerald" id="res-pros"></ul>
+                </div>
+                <div class="r-card">
+                    <h3 class="r-card-title clr-rose">Blind Spots</h3>
+                    <ul class="r-list list-rose" id="res-cons"></ul>
+                </div>
+            </div>
+
+            <!-- Cognitive Functions -->
+            <div class="r-card">
+                <h3 class="r-card-title">Cognitive Function Stack</h3>
+                <p class="r-body r-body-sm" style="margin-bottom:20px;" id="res-functions-desc"></p>
+                <div class="fn-stack" id="res-functions"></div>
+            </div>
+
+            <!-- Stress + Communication -->
+            <div class="r-card-duo">
+                <div class="r-card">
+                    <h3 class="r-card-title clr-amber">Under Stress</h3>
+                    <p class="r-body" id="res-stress"></p>
+                </div>
+                <div class="r-card">
+                    <h3 class="r-card-title clr-blue">Communication Style</h3>
+                    <p class="r-body" id="res-comm"></p>
+                </div>
+            </div>
+
+            <!-- Energy Drains -->
+            <div class="r-card">
+                <h3 class="r-card-title clr-amber">Energy Drains</h3>
+                <ul class="r-list list-amber" id="res-drains"></ul>
+            </div>
+
+            <!-- Core Drive -->
+            <div class="r-card">
+                <h3 class="r-card-title">Core Drive & Ideal Roles</h3>
+                <p class="r-body" style="margin-bottom:18px;" id="res-motivation"></p>
+                <p class="r-sublabel">Ideal Careers</p>
+                <p class="r-body r-accent-text" id="res-jobs"></p>
+            </div>
+
+            <!-- Workplace + Parenting -->
+            <div class="r-card-duo">
+                <div class="r-card">
+                    <h3 class="r-card-title">In the Workplace</h3>
+                    <p class="r-body" id="res-workplace"></p>
+                </div>
+                <div class="r-card">
+                    <h3 class="r-card-title">As a Parent</h3>
+                    <p class="r-body" id="res-parenting"></p>
+                </div>
+            </div>
+
+            <!-- Relationships -->
+            <div class="r-card">
+                <h3 class="r-card-title">Relationship Dynamics</h3>
+                <p class="r-sublabel">Romantic Compatibility</p>
+                <p class="r-body" style="margin-bottom:22px;" id="res-romance"></p>
+                <p class="r-sublabel">Friendship Patterns</p>
+                <p class="r-body" id="res-friendship"></p>
+            </div>
+
+            <!-- Growth -->
+            <div class="r-card r-card-growth">
+                <h3 class="r-card-title clr-amber">Primary Growth Edge</h3>
+                <p class="r-body" id="res-growth"></p>
+            </div>
+
+            <!-- Known Entities -->
+            <div class="r-card">
+                <h3 class="r-card-title">Known Entities</h3>
+                <div class="celeb-grid" id="res-celebs"></div>
+            </div>
+
+            <div class="results-footer">
+                <button class="btn btn-ghost" id="btn-restart">Recalibrate · Retake</button>
+            </div>
+
+        </div><!-- /results -->
+
+    </div><!-- /app-container -->
+
+    <!-- ══════════════ CODEX MODAL ══════════════ -->
+    <div id="modal-codex" class="modal-backdrop">
+        <div class="modal-panel">
+            <button class="modal-close-btn" id="btn-close-codex">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <h2 class="modal-heading">The Archetype Codex</h2>
+            <div class="codex-shell">
+                <div class="codex-list" id="codex-list"></div>
+                <div class="codex-panel" id="codex-panel">
+                    <p class="codex-hint">Select an archetype from the list to explore its profile.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
